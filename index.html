@@ -895,7 +895,7 @@ button { border: none; outline: none; cursor: pointer; font-family: inherit; }
 
 <!-- Música de fondo -->
 <audio id="bg-audio" loop preload="auto">
-  <source src="https://raw.githubusercontent.com/betherstudio/assets/main/cancha.mp3" type="audio/mpeg">
+  <source src="https://raw.githubusercontent.com/Bether2026/benja-uli/main/cancha.mp3" type="audio/mpeg">
 </audio>
 
 <div id="grain"></div>
@@ -1104,6 +1104,7 @@ button { border: none; outline: none; cursor: pointer; font-family: inherit; }
       <div class="no-resp-ep" id="no-resp-ep">
         <div class="no-txt-ep">😢 ¡Vamos a extrañarte! Gracias por avisarnos.</div>
       </div>
+      <button id="cambiar-rsvp2" onclick="resetRsvp2()" style="display:none;margin-top:10px;width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.12em;font-weight:600;cursor:pointer;">↩ CAMBIAR RESPUESTA</button>
     </div>
 
     <div class="footer" style="position:relative;z-index:2;">Creado por <a href="https://betherstudio.com" target="_blank">Bether Studio</a></div>
@@ -1461,6 +1462,14 @@ function rsvp(va){
   document.getElementById('rsvp-grid').style.pointerEvents='none';
   if(va){document.getElementById('cred').classList.add('vis');confeti(130);crowd();silbato();toast('¡CONVOCATORIA ACEPTADA! 🇦🇷');}
   else{document.getElementById('no-resp').classList.add('vis');tone(220,.3,'sawtooth');toast('Gracias por avisarnos 😢');}
+  document.getElementById('cambiar-rsvp').style.display='block';
+}
+function resetRsvp(){
+  document.getElementById('rsvp-grid').style.opacity='1';
+  document.getElementById('rsvp-grid').style.pointerEvents='';
+  document.getElementById('cred').classList.remove('vis');
+  document.getElementById('no-resp').classList.remove('vis');
+  document.getElementById('cambiar-rsvp').style.display='none';
 }
 
 /* ════════════════════════════════════════════════════════
@@ -1570,6 +1579,14 @@ function rsvp2(va){
     document.getElementById('no-resp-ep').classList.add('vis');
     tone(220,.3,'sawtooth');toast('Gracias por avisarnos 😢');
   }
+  document.getElementById('cambiar-rsvp2').style.display='block';
+}
+function resetRsvp2(){
+  document.getElementById('rsvp-grid-ep').style.opacity='1';
+  document.getElementById('rsvp-grid-ep').style.pointerEvents='';
+  document.getElementById('cred-ep').classList.remove('vis');
+  document.getElementById('no-resp-ep').classList.remove('vis');
+  document.getElementById('cambiar-rsvp2').style.display='none';
 }
 
 /* ════════════════════════════════════════════════════════
